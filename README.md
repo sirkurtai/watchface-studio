@@ -31,6 +31,10 @@ xdg-open index.html      # Linux
 
 # Testler (Node 18+)
 npm test
+
+# Tarayıcı testi (Python 3, playwright ve Chrome gerekir)
+pip install playwright
+CHROME_PATH=/usr/bin/google-chrome npm run test:browser
 ```
 
 ## Kısayollar
@@ -48,6 +52,7 @@ index.html          Arayüz
 src/model.js        Saf veri mantığı (çizim ve DOM yok), test edilebilir
 src/app.js          Tuval çizimi, panel, sürükleme, dışa aktarma
 test/model.test.js  model.js için birim testleri
+test/smoke.py       Chrome ile uçtan uca duman testi
 ```
 
 ## Lisans

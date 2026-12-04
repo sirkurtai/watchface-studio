@@ -5,7 +5,8 @@
   "private": true,
   "main": "src/model.js",
   "scripts": {
-    "test": "node --test test/model.test.js"
+    "test": "node --test test/model.test.js",
+    "test:browser": "python3 test/smoke.py"
   },
   "engines": {
     "node": ">=18"
