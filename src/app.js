@@ -144,11 +144,18 @@
     var now = new Date();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, SIZE, SIZE);
-    ctx.fillStyle = '#000000';
+    var masked = forEditor && maskToggle.checked;
+    ctx.fillStyle = masked ? '#1f2937' : '#000000';
     ctx.fillRect(0, 0, SIZE, SIZE);
+    if (masked) {
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.arc(SIZE / 2, SIZE / 2, SIZE / 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     ctx.save();
-    if (forEditor && maskToggle.checked) {
+    if (masked) {
       ctx.beginPath();
       ctx.arc(SIZE / 2, SIZE / 2, SIZE / 2, 0, Math.PI * 2);
       ctx.clip();
