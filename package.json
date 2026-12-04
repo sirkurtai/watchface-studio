@@ -1,0 +1,13 @@
+{
+  "name": "watch-face-studio",
+  "version": "0.1.0",
+  "description": "Browser-based layered watch face designer for round displays",
+  "private": true,
+  "main": "src/model.js",
+  "scripts": {
+    "test": "node --test test/model.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

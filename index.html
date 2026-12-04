@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch Face Studio</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0; background: #f4f5f7; color: #111; }
+  @media (prefers-color-scheme: dark) { body { background: #0f1115; color: #e5e7eb; } }
+  header { padding: 12px 16px; border-bottom: 1px solid #0002; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0 12px 0 0; }
+  main { display: grid; grid-template-columns: 220px 1fr 280px; gap: 12px; padding: 12px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  section { background: #fff; border: 1px solid #0002; border-radius: 10px; padding: 12px; }
+  @media (prefers-color-scheme: dark) { section { background: #171a21; } }
+  h2 { font-size: 13px; margin: 0 0 8px; text-transform: none; }
+  button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid #0003; background: transparent; color: inherit; cursor: pointer; }
+  button:hover { background: #0001; }
+  button.danger { color: #b91c1c; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+  #stage { width: 100%; max-width: 466px; aspect-ratio: 1; background: #000; border-radius: 8px; touch-action: none; display: block; margin: 0 auto; }
+  #layers { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .layer { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .layer:hover { background: #0001; }
+  .layer.sel { background: #3b82f622; }
+  .layer button { padding: 2px 6px; font-size: 12px; }
+  label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; margin-bottom: 8px; }
+  label.inline { flex-direction: row; align-items: center; gap: 6px; }
+  input, select { font: inherit; padding: 5px 6px; border-radius: 6px; border: 1px solid #0003; background: transparent; color: inherit; min-width: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .muted { color: #6b7280; font-size: 12px; }
+  .small { font-size: 11px; }
+  ul.warn { margin: 0; padding-left: 18px; font-size: 12px; }
+  .view { display: flex; flex-direction: column; gap: 10px; }
+  .note { font-size: 12px; color: #6b7280; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Watch Face Studio</h1>
+  <div class="toolbar">
+    <button id="undo">Geri al</button>
+    <button id="redo">Yinele</button>
+    <button id="import-json">JSON yükle</button>
+    <button id="export-json">JSON kaydet</button>
+    <button id="export-png">PNG indir</button>
+    <button id="export-spec">Tasarım özeti (.md)</button>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Ekle</h2>
+    <div class="toolbar">
+      <button id="add-image">Görsel</button>
+      <button id="add-hand">El görseli</button>
+      <button id="add-text">Metin</button>
+      <button id="add-rect">Dikdörtgen</button>
+      <button id="add-circle">Daire</button>
+    </div>
+    <h2 style="margin-top:14px">Katmanlar</h2>
+    <ul id="layers"></ul>
+    <p class="note">Sıra alttan üste çizilir. Listeden seçin, kanvasta sürükleyin. Delete ile silin, Ctrl+Z geri alır.</p>
+  </section>
+
+  <section class="view">
+    <canvas id="stage" width="466" height="466" aria-label="Kadran önizlemesi"></canvas>
+    <div class="toolbar" style="justify-content:center">
+      <label class="inline"><input type="checkbox" id="live" checked> Canlı saat</label>
+      <label class="inline"><input type="checkbox" id="mask" checked> Yuvarlak maske</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Özellikler</h2>
+    <div id="props"></div>
+    <h2 style="margin-top:14px">Uyarılar</h2>
+    <ul id="warnings" class="warn"></ul>
+  </section>
+</main>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+<script src="src/model.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
